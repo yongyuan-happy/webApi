@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <div id="output"></div>
+    <!-- <script src="./work.js"></script> -->
+
+    <script>
+        // const output = document.getElementById('output');
+
+        // // 创建 EventSource 对象连接 SSE 端点
+        // const eventSource = new EventSource('http://localhost:3000/sse');
+
+        // // 监听服务器发送的消息
+        // eventSource.onmessage = (event) => {
+        //     const data = JSON.parse(event.data);
+        //     output.innerHTML += `Time: ${data.time}, Count: ${data.count}<br>`;
+        //     console.log('我tm来了')
+        // };
+
+        // // 监听连接打开事件
+        // eventSource.onopen = () => {
+        //     output.innerHTML += 'SSE 连接已建立！<br>';
+        // };
+
+        // // 监听错误事件
+        // eventSource.onerror = (error) => {
+        //     output.innerHTML += 'SSE 连接错误！<br>';
+        //     console.error('Error:', error);
+        // };
+    </script>
+    <script>
+        // class MyPromise {
+        //     constructor(executor) {
+        //         this.state = 'pending';
+        //         this.value = undefined;
+        //         this.reason = undefined;
+        //         this.onFulfilledCallbacks = [];
+        //         this.onRejectedCallbacks = [];
+
+        //         const fulfill = (v) => {
+        //             if (this.state !== 'pending') return;
+        //             this.state = 'fulfilled';
+        //             this.value = v;
+        //             queueMicrotask(() => this.onFulfilledCallbacks.forEach(fn => fn(this.value)));
+        //         };
+
+        //         const rejectFinal = (r) => {
+        //             if (this.state !== 'pending') return;
+        //             this.state = 'rejected';
+        //             this.reason = r;
+        //             queueMicrotask(() => this.onRejectedCallbacks.forEach(fn => fn(this.reason)));
+        //         };
+
+        //         const resolve = (value) => {
+        //             try {
+        //                 resolvePromise(this, value, fulfill, rejectFinal);
+        //             } catch (err) {
+        //                 rejectFinal(err);
+        //             }
+        //         };
+
+        //         const reject = rejectFinal;
+
+        //         try {
+        //             executor(resolve, reject);
+        //         } catch (err) {
+        //             reject(err);
+        //         }
+        //     }
+
+        //     then(onFulfilled, onRejected) {
+        //         const realOnFulfilled = typeof onFulfilled === 'function' ? onFulfilled : (v) => v;
+        //         const realOnRejected = typeof onRejected === 'function' ? onRejected : (r) => { throw r; };
+
+        //         const promise2 = new MyPromise((resolve, reject) => {
+        //             const handle = (fn, val) => {
+        //                 queueMicrotask(() => {
+        //                     try {
+        //                         const x = fn(val);
+        //                         resolvePromise(promise2, x, resolve, reject);
+        //                     } catch (err) {
+        //                         reject(err);
+        //                     }
+        //                 });
+        //             };
+
+        //             if (this.state === 'fulfilled') {
+        //                 handle(realOnFulfilled, this.value);
+        //             } else if (this.state === 'rejected') {
+        //                 handle(realOnRejected, this.reason);
+        //             } else {
+        //                 this.onFulfilledCallbacks.push((v) => handle(realOnFulfilled, v));
+        //                 this.onRejectedCallbacks.push((r) => handle(realOnRejected, r));
+        //             }
+        //         });
+
+        //         return promise2;
+        //     }
+
+        //     catch(onRejected) {
+        //         return this.then(undefined, onRejected);
+        //     }
+
+        //     finally(onFinally) {
+        //         return this.then(
+        //             (v) => {
+        //                 if (typeof onFinally === 'function') onFinally();
+        //                 return v;
+        //             },
+        //             (r) => {
+        //                 if (typeof onFinally === 'function') onFinally();
+        //                 throw r;
+        //             }
+        //         );
+        //     }
+
+        //     static resolve(value) {
+        //         if (value instanceof MyPromise) return value;
+        //         return new MyPromise((resolve) => resolve(value));
+        //     }
+
+        //     static reject(reason) {
+        //         return new MyPromise((_, reject) => reject(reason));
+        //     }
+
+        //     static all(iterable) {
+        //         return new MyPromise((resolve, reject) => {
+        //             const results = [];
+        //             let count = 0;
+        //             if (iterable.length === 0) return resolve([]);
+        //             iterable.forEach((item, i) => {
+        //                 MyPromise.resolve(item).then(
+        //                     v => {
+        //                         results[i] = v;
+        //                         count++;
+        //                         if (count === iterable.length) resolve(results);
+        //                     },
+        //                     reject
+        //                 );
+        //             });
+        //         });
+        //     }
+
+        //     static race(iterable) {
+        //         return new MyPromise((resolve, reject) => {
+        //             for (const item of iterable) {
+        //                 MyPromise.resolve(item).then(resolve, reject);
+        //             }
+        //         });
+        //     }
+        // }
+
+        // function resolvePromise(promise2, x, resolve, reject) {
+        //     if (promise2 === x) {
+        //         return reject(new TypeError('Chaining cycle detected for promise'));
+        //     }
+
+        //     if (x && (typeof x === 'object' || typeof x === 'function')) {
+        //         let called = false;
+        //         try {
+        //             const then = x.then;
+        //             if (typeof then === 'function') {
+        //                 then.call(
+        //                     x,
+        //                     (y) => {
+        //                         if (called) return;
+        //                         called = true;
+        //                         resolvePromise(promise2, y, resolve, reject);
+        //                     },
+        //                     (r) => {
+        //                         if (called) return;
+        //                         called = true;
+        //                         reject(r);
+        //                     }
+        //                 );
+        //             } else {
+        //                 resolve(x);
+        //             }
+        //         } catch (err) {
+        //             if (called) return;
+        //             called = true;
+        //             reject(err);
+        //         }
+        //     } else {
+        //         resolve(x);
+        //     }
+        // }
+
+        // ================== 测试用例 ==================
+
+        // console.log('=== Promise/A+ 规范测试（JavaScript 版本）===');
+
+        // 测试 1: 基本 Promise 链式调用
+        // console.log('测试1: Promise 链式调用');
+        // const a1 = new MyPromise(r => {
+        //     Promise.resolve().then(() => r(99));
+        // });
+        // const b1 = new MyPromise(r => r(a1));
+        // b1.then(v => console.log('测试1 - 结果:', v));
+
+        // 测试 2: Promise.resolve
+        // console.log('测试2: Promise.resolve');
+        // MyPromise.resolve(42).then(v => console.log('测试2 - 结果:', v));
+
+        // // 测试 3: Promise.reject
+        // console.log('测试3: Promise.reject');
+        // MyPromise.reject('错误').catch(err => console.log('测试3 - 错误:', err));
+
+        // // 测试 4: Promise.all
+        // console.log('测试4: Promise.all');
+        // const p1 = MyPromise.resolve(1);
+        // const p2 = MyPromise.resolve(2);
+        // const p3 = new MyPromise(r => {
+        //     Promise.resolve().then(() => r(3));
+        // });
+        // MyPromise.all([p1, p2, p3]).then(values => console.log('测试4 - all结果:', values));
+
+        // // 测试 5: Promise.race
+        // console.log('测试5: Promise.race');
+        // const p4 = new MyPromise(r => {
+        //     Promise.resolve().then(() => r('快'));
+        // });
+        // const p5 = new MyPromise(r => {
+        //     Promise.resolve().then(() => Promise.resolve().then(() => r('慢')));
+        // });
+        // MyPromise.race([p4, p5]).then(value => console.log('测试5 - race结果:', value));
+
+        // // 测试 7: finally
+        // console.log('测试7: finally');
+        // MyPromise.resolve('测试').finally(() => console.log('测试7 - finally执行')).then(v => console.log('测试7 - 结果:', v));
+
+        // // 测试 8: 错误处理
+        // console.log('测试8: 错误处理');
+        // new MyPromise((resolve, reject) => {
+        //     Promise.resolve().then(() => reject('异步错误'));
+        // }).catch(err => console.log('测试8 - 捕获错误:', err));
+
+        // // 测试 9: 循环引用检测
+        // console.log('测试9: 循环引用检测');
+        // const p8 = new MyPromise(resolve => {
+        //     Promise.resolve().then(() => resolve(p8));
+        // });
+        // p8.catch(err => console.log('测试9 - 循环引用错误:', err.message));
+
+        // // 测试 10: thenable 对象
+        // console.log('测试10: thenable 对象');
+        // const thenableObj = {
+        //     then(onfulfilled, onrejected) {
+        //         return Promise.resolve().then(() => {
+        //             if (onfulfilled) {
+        //                 return onfulfilled('thenable 结果');
+        //             }
+        //             return 'thenable 结果';
+        //         });
+        //     }
+        // };
+        // MyPromise.resolve(thenableObj).then(v => console.log('测试10 - thenable结果:', v));
+    </script>
+    <script>
+        class MyPromise {
+
+            constructor(executor) {
+                this.state = 'pending';
+                this.value = undefined;
+                this.reason = undefined;
+                this.onFulfilledCallbacks = [];
+                this.onRejectedCallbacks = [];
+
+                const fulfill = (v) => {
+                    if (this.state !== 'pending') return;
+                    this.state = 'fulfilled';
+                    this.value = v;
+                    this.onFulfilledCallbacks.forEach(fn => fn(this.value));
+
+                };
+
+                const rejectFinal = (r) => {
+                    if (this.state !== 'pending') return;
+                    this.state = 'rejected';
+                    this.reason = r;
+                    this.onRejectedCallbacks.forEach(fn => fn(this.reason));
+                };
+
+                const resolve = (value) => {
+                    try {
+                        resolvePromise(this, value, fulfill, rejectFinal);
+                    } catch (err) {
+                        rejectFinal(err);
+                    }
+                };
+
+                const reject = rejectFinal;
+
+                try {
+                    executor(resolve, reject);
+                } catch (err) {
+                    reject(err);
+                }
+            }
+
+            then(onFulfilled, onRejected) {
+                const realOnFulfilled = typeof onFulfilled === 'function' ? onFulfilled : (v) => v;
+                const realOnRejected = typeof onRejected === 'function' ? onRejected : (r) => { throw r; };
+
+                const promise2 = new MyPromise((resolve, reject) => {
+                    const handle = (fn, val) => {
+                        queueMicrotask(() => {
+                            try {
+                                const x = fn(val);
+                                resolvePromise(promise2, x, resolve, reject);
+                            } catch (err) {
+                                reject(err);
+                            }
+                        });
+                    };
+
+                    if (this.state === 'fulfilled') {
+                        handle(realOnFulfilled, this.value);
+                    } else if (this.state === 'rejected') {
+                        handle(realOnRejected, this.reason);
+                    } else {
+                        this.onFulfilledCallbacks.push((value) => handle(realOnFulfilled, value));
+                        this.onRejectedCallbacks.push((reason) => handle(realOnRejected, reason));
+                    }
+                });
+
+                return promise2;
+            }
+
+
+            static resolve(parameter) {
+                // 如果传入 MyPromise 就直接返回
+                if (parameter instanceof MyPromise) {
+                    return parameter;
+                }
+
+                // 转成常规方式
+                return new MyPromise(resolve => {
+                    resolve(parameter);
+                });
+            }
+
+            // reject 静态方法
+            static reject(reason) {
+                return new MyPromise((resolve, reject) => {
+                    reject(reason);
+                });
+            }
+        }
+
+
+        function resolvePromise(promise2, x, resolve, reject) {
+            if (promise2 === x) {
+                return reject(new TypeError('Chaining cycle detected for promise'));
+            }
+            if (x && (typeof x === 'object' || typeof x === 'function')) {
+                let called = false;
+                try {
+                    const then = x.then;
+                    if (typeof then === 'function') {
+                        then.call(
+                            x,
+                            (y) => {
+                                if (called) return;
+                                called = true;
+                                resolvePromise(promise2, y, resolve, reject);
+                            },
+                            (r) => {
+                                if (called) return;
+                                called = true;
+                                reject(r);
+                            }
+                        );
+                    } else {
+                        resolve(x);
+                    }
+                } catch (err) {
+                    if (called) return;
+                    called = true;
+                    reject(err);
+                }
+            } else {
+                resolve(x);
+            }
+        }
+        console.log('=== 测试: 链式返回 Promise ===');
+
+        Promise.resolve().then(() => {
+            console.log(0);
+            return Promise.resolve(4);
+        }).then((res) => {
+            console.log(res)
+        })
+
+        Promise.resolve().then(() => {
+            console.log(1);
+        }).then(() => {
+            console.log(2);
+        }).then(() => {
+            console.log(3);
+        }).then(() => {
+            console.log(5);
+        }).then(() => {
+            console.log(6);
+        })
+        // 0 1 2 4 3 5 6
+
+
+        // 0 1 2 3 4 5 6 原生promise
+
+    </script>
+</body>
+
+</html>

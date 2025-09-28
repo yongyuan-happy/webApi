@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input id="input" type="text" placeholder="输入消息" />
+  <button onclick="sendMessage()">发送</button>
+  <div id="output"></div>
+
+  <script>
+    const output = document.getElementById('output');
+    const input = document.getElementById('input');
+ 
+    // 1. 连接 WebSocket 服务器
+    // const socket = new WebSocket('ws://localhost:3000');
+    const socket =  new WebSocket('ws//localhost:3000');
+
+    // 2. 监听连接成功
+    socket.onopen = () => {
+      output.innerHTML += '已连接到服务器！<br>';
+    };
+
+    // 3. 接收服务器消息
+    socket.onmessage = (event) => {
+      output.innerHTML += `服务器说：${event.data}<br>`;
+    };
+
+    // 4. 发送消息
+    function sendMessage() {
+      const message = input.value;
+      socket.send(message);
+      output.innerHTML += `你说：${message}<br>`;
+      input.value = '';
+    }
+
+    // 5. 处理连接关闭
+    socket.onclose = () => {
+      output.innerHTML += '连接已关闭！<br>';
+    };
+  </script>
+</body>
+</html>
